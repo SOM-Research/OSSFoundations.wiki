@@ -15,7 +15,8 @@ var provider = new firebase.auth.GoogleAuthProvider();`
 
 2. In Vue component
     1. Import the firebase.js file created before
-    2. Create a method signInWithPopup calling the function `firebase
+    2. Create a method signInWithPopup calling the function:
+ ```firebase
         .auth()
         .signInWithPopup(provider)
         .then((result) => {
@@ -27,7 +28,8 @@ var provider = new firebase.auth.GoogleAuthProvider();`
         })
         .catch((error) => {
           // Handle Errors here.
-        });`
+        });
+```
 
 In order to create user roles such as "admin", Firebase does not support this directly, but it allows to set custom user claims. We managed this through backend.
 More info at: [https://dev.to/emeka/securing-your-express-node-js-api-with-firebase-auth-4b5f](https://dev.to/emeka/securing-your-express-node-js-api-with-firebase-auth-4b5f)
@@ -38,7 +40,7 @@ We managed this via backend
 1. A Node.js project with Express
 2. Octokit package
 
-## Metho
+## Method
 1. Create a Github app to work as a middleware between the backend and the repository.
      1. Copy its App ID and Private key
      2. Install the app in the repository and copy its Installation ID.
@@ -50,12 +52,12 @@ We managed this via backend
 4. Create an async await function to call Octokit to create the issue with the params you choose.
 
 Example:
-`
-installationOctokit.request("POST /repos/*REPO-OWNER*/*REPO-NAME*/issues", {
+```
+installationOctokit.request("POST /repos/*REPO-OWNER*/*REPO-NAME*/issues", { 
         owner: "*REPO-OWNER*",
         repo: "*REPO-NAME*",
         title: "",
         body: ""
     });
-`
+```
 More info at:[https://www.npmjs.com/package/octokit#authentication](https://www.npmjs.com/package/octokit#authentication)
