@@ -31,3 +31,31 @@ var provider = new firebase.auth.GoogleAuthProvider();`
 
 In order to create user roles such as "admin", Firebase does not support this directly, but it allows to set custom user claims. We managed this through backend.
 More info at: [https://dev.to/emeka/securing-your-express-node-js-api-with-firebase-auth-4b5f](https://dev.to/emeka/securing-your-express-node-js-api-with-firebase-auth-4b5f)
+
+# Create issues on Github automatically
+We managed this via backend
+## Requirements
+1. A Node.js project with Express
+2. Octokit package
+
+## Metho
+1. Create a Github app to work as a middleware between the backend and the repository.
+     1. Copy its App ID and Private key
+     2. Install the app in the repository and copy its Installation ID.
+2. Import Octokit, and createAppAuth from @octokit/auth-app
+3. Create a const "installationOctokit" with the strategy createAppAuth and three params:
+     1. App ID from the Github app
+     2. Private key from the Github app
+     3. Installation ID from the repository where it is installed the app
+4. Create an async await function to call Octokit to create the issue with the params you choose.
+
+Example:
+`
+installationOctokit.request("POST /repos/*REPO-OWNER*/*REPO-NAME*/issues", {
+        owner: "*REPO-OWNER*",
+        repo: "*REPO-NAME*",
+        title: "",
+        body: ""
+    });
+`
+More info at:[https://www.npmjs.com/package/octokit#authentication](https://www.npmjs.com/package/octokit#authentication)
