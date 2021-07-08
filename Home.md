@@ -1,3 +1,5 @@
+Welcome to the OSSFoundations wiki!
+
 The packages used to create the website are:
 # Main
 * @vue/cli 4.5.13 with Vue 3 ([Link](https://cli.vuejs.org/))
