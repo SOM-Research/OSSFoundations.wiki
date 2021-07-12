@@ -1,7 +1,9 @@
-In order to create a good synchronization between frontend and backend, the requests that can be send are:
-
 URL of the backend:
 `https://oss-foundations-api.herokuapp.com `
+
+In order to create a good synchronization between frontend and backend, the requests that can be send are:
+
+
 
 # Requests that do not require authentication
 ## Get foundations:
